@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light: lavender paper */
+  --sand: #F5F3FA;
+  --soft: #ECE8F6;
+  --card: #FFFFFF;
+  --card-60: rgba(255, 255, 255, 0.6);
+  --card-70: rgba(255, 255, 255, 0.75);
+  --card-85: rgba(255, 255, 255, 0.88);
+  --terra: #E2652E;   /* ember: actions, XP, streaks */
+  --peach: #FFB25C;
+  --violet: #7353E8;  /* levels and ranks */
+  --violet-soft: #ECE6FF;
+  --sage: #22A67A;
+  --rose: #F49AB6;
+  --water: #3C8CE0;
+  --water-soft: #E8F1FC;
+  --water-line: #C7DDF6;
+  --ink: #1B1633;
+  --inkbg: #2A2350;
+  --muted: #6C6489;
+  --line: #DDD7EE;
+  --gold: #F2A81D;
+  --ok-bg: #E4F6EE;
+  --ok-text: #157352;
+  --ok-line: #BFE7D6;
+  --warn-bg: #FFF2DB;
+  --warn-text: #8E5A00;
+  --peach-bg: #FFEFE4;
+  --rose-bg: #FDE9EF;
+  --some: #FFD9C2;
+  --glow: rgba(226, 101, 46, 0.25);
+  --shadow: rgba(40, 30, 90, 0.12);
+  color-scheme: light;
+}
+
+:root.dark {
+  /* Dark: indigo night, ember and violet light */
+  --sand: #14112B;
+  --soft: #221C44;
+  --card: #1B1638;
+  --card-60: rgba(31, 25, 64, 0.6);
+  --card-70: rgba(31, 25, 64, 0.78);
+  --card-85: rgba(22, 18, 46, 0.9);
+  --terra: #F2753A;
+  --peach: #FFB25C;
+  --violet: #9D7BFF;
+  --violet-soft: #2B2257;
+  --sage: #3DD9A0;
+  --rose: #FF8FB1;
+  --water: #5AA9FF;
+  --water-soft: #172243;
+  --water-line: #273A66;
+  --ink: #F3EFFF;
+  --inkbg: #342B66;
+  --muted: #A39BC9;
+  --line: #2E2752;
+  --gold: #FFC24A;
+  --ok-bg: #13302A;
+  --ok-text: #7DEBC1;
+  --ok-line: #1F4A3F;
+  --warn-bg: #352A17;
+  --warn-text: #FFD27A;
+  --peach-bg: #3A2120;
+  --rose-bg: #3A1D33;
+  --some: #4A2A2E;
+  --glow: rgba(242, 117, 58, 0.45);
+  --shadow: rgba(0, 0, 0, 0.45);
+  color-scheme: dark;
+}
+
+@layer base {
+  :root {
+    --background: 255 40% 97%;
+    --foreground: 250 38% 14%;
+    --card-hsl: 0 0% 100%;
+    --card-foreground: 18 19% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 18 19% 15%;
+    --primary: 18 76% 53%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 31 44% 92%;
+    --secondary-foreground: 18 19% 15%;
+    --muted-hsl: 31 44% 92%;
+    --muted-foreground: 20 8% 45%;
+    --accent: 31 44% 92%;
+    --accent-foreground: 18 19% 15%;
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 31 32% 86%;
+    --input: 31 32% 86%;
+    --ring: 18 76% 53%;
+    --radius: 1rem;
+  }
+  :root.dark {
+    --background: 247 44% 12%;
+    --foreground: 256 100% 97%;
+    --card-hsl: 249 42% 15%;
+    --card-foreground: 256 100% 97%;
+    --popover: 249 42% 15%;
+    --popover-foreground: 256 100% 97%;
+    --secondary: 249 42% 19%;
+    --secondary-foreground: 256 100% 97%;
+    --muted-hsl: 249 42% 19%;
+    --muted-foreground: 251 30% 70%;
+    --accent: 249 42% 19%;
+    --accent-foreground: 256 100% 97%;
+    --border: 250 36% 25%;
+    --input: 250 36% 25%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body { background: var(--sand); }
+  body {
+    @apply text-foreground;
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: none;
+    transition: background-color 250ms ease, color 250ms ease;
+  }
+  h1, h2, h3, .font-display { font-family: "Chakra Petch", "Plus Jakarta Sans", sans-serif; letter-spacing: 0.01em; }
+  .tabular { font-variant-numeric: tabular-nums; }
+  ::selection { background: var(--peach); color: var(--ink); }
+  input, textarea { color: inherit; }
+  input::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.8; }
+}
+
+.grain::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.35;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0.45 0 0 0 0 0.35 0 0 0 0 0.3 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain::before { opacity: 0.1; }
+/* A faint violet sky behind the dark theme */
+.dark .grain::after {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(90% 50% at 50% -10%, rgba(157, 123, 255, 0.18), transparent 70%);
+}
+
+.press { transition: transform 140ms cubic-bezier(.2,.8,.2,1), background-color 200ms ease, box-shadow 200ms ease, opacity 200ms ease, border-color 200ms ease; }
+.press:active { transform: scale(0.96); }
+
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.safe-bottom { padding-bottom: max(env(safe-area-inset-bottom), 0.75rem); }
+.safe-top { padding-top: max(env(safe-area-inset-top), 1rem); }
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 420ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.fade-in { animation: fadeIn 300ms ease both; }
+
+/* Tick / goal reached: a springy pop */
+@keyframes pop {
+  0% { transform: scale(0.6); }
+  55% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+.pop { animation: pop 380ms cubic-bezier(.2,.9,.3,1.4) both; }
+
+@keyframes heartBeat {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.12); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.08); }
+}
+.heart-beat { animation: heartBeat 1.8s ease-in-out infinite; }
+
+@keyframes floatHeart {
+  0% { opacity: 0; transform: translateY(0) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-70vh) scale(1.2); }
+}
+.heart-float { animation: floatHeart 2.6s ease-out forwards; }
+
+/* Tab change: content slides in */
+@keyframes tabIn {
+  from { opacity: 0; transform: translateX(var(--tab-dir, 16px)); }
+  to { opacity: 1; transform: none; }
+}
+.tab-in { animation: tabIn 300ms cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes shimmer { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.skeleton {
+  background: linear-gradient(90deg, var(--soft) 25%, var(--card) 50%, var(--soft) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .pop, .heart-beat, .tab-in, .fade-in, .heart-float { animation: none !important; }
+}
+
+/* XP gained: floats up from the quest that earned it */
+@keyframes xpFloat {
+  0% { opacity: 0; transform: translateY(6px) scale(0.9); }
+  20% { opacity: 1; transform: translateY(0) scale(1.05); }
+  100% { opacity: 0; transform: translateY(-34px) scale(1); }
+}
+.xp-float { animation: xpFloat 1.1s ease-out forwards; }
+
+/* The day segment that just lit up */
+@keyframes segLight { from { opacity: 0.2; } to { opacity: 1; } }
+.seg-light { animation: segLight 600ms ease-out both; }
+
+@media (prefers-reduced-motion: reduce) { .xp-float, .seg-light { animation: none !important; } }
+
+/* Level-up light rays */
+@keyframes raysSpin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+.level-rays {
+  background: repeating-conic-gradient(from 0deg, color-mix(in srgb, var(--violet) 22%, transparent) 0deg 6deg, transparent 6deg 18deg);
+  mask-image: radial-gradient(circle, black 0%, transparent 55%);
+  -webkit-mask-image: radial-gradient(circle, black 0%, transparent 55%);
+  animation: raysSpin 24s linear infinite;
+}
+/* Scanning line while the assessment is calculated */
+@keyframes scan { 0% { top: 0; } 100% { top: 100%; } }
+.scan-line { position: absolute; left: 0; right: 0; height: 2px; background: var(--violet); box-shadow: 0 0 14px var(--violet); animation: scan 1.2s ease-in-out infinite alternate; }
+@media (prefers-reduced-motion: reduce) { .level-rays, .scan-line { animation: none !important; } }

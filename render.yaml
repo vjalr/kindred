@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: kindred
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGO_URL
+        sync: false
+      - key: DB_NAME
+        value: kindred
+      - key: CORS_ORIGINS
+        value: "*"
