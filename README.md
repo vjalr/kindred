@@ -30,6 +30,9 @@ uvicorn server:app --port 8000
 
 Open <http://localhost:8000> and tap **Try the demo**. Demo data is reset every time the server restarts.
 
+> Both steps are needed. The server only serves the app once `yarn build` has
+> made it; if you skip that, opening the page tells you so.
+
 ## Features
 
 - **66-day journey.** A 24-question assessment scores five stats (Strength, Vitality, Mind, Focus, Bond) and builds a personal plan of 3–5 daily quests. Finishing quests earns XP, levels and ranks; each good day lights one part of a 66-day ring, with milestones at 7, 21, 33, 50 and 66 days.

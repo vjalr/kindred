@@ -1,5 +1,5 @@
 from fastapi import FastAPI, APIRouter, HTTPException, Query
-from fastapi.responses import FileResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from dotenv import load_dotenv
 from starlette.middleware.cors import CORSMiddleware
 from starlette.middleware.gzip import GZipMiddleware
@@ -1038,6 +1038,34 @@ if FRONTEND_DIR.is_dir():
             headers = {"Cache-Control": "no-cache"} if target.name in ("service-worker.js", "manifest.json") else None
             return FileResponse(target, headers=headers)
         return FileResponse(FRONTEND_DIR / "index.html", headers={"Cache-Control": "no-cache"})
+
+else:
+    # The web app has not been built yet. Rather than a bare 404, say so and
+    # say what to do about it: this is the first thing a new person hits.
+    _BUILD_HELP = """<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Kindred - one step left</title>
+<style>body{background:#14121f;color:#efeaf5;font:16px/1.65 -apple-system,BlinkMacSystemFont,
+"Segoe UI",Roboto,sans-serif;max-width:620px;margin:0 auto;padding:56px 24px}
+h1{font-size:26px;margin:0 0 6px}p{color:#b3abc4}code,pre{background:#211d31;border-radius:8px}
+code{padding:2px 6px;font-size:14px}pre{padding:16px;overflow-x:auto;font-size:14px;color:#efeaf5}
+a{color:#f2753a}</style></head><body>
+<h1>Almost there</h1>
+<p>The server is running, but the web app has not been built yet, so there is
+nothing to show. Build it once:</p>
+<pre>cd frontend
+yarn install
+yarn build</pre>
+<p>Then restart this server and reload the page. The API is already working:
+try <a href="/api/demo">/api/demo</a>.</p>
+<p>Looked for the built app in:<br><code>{where}</code></p>
+</body></html>"""
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    async def needs_building(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        return HTMLResponse(_BUILD_HELP.replace("{where}", str(FRONTEND_DIR)),
+                            status_code=503)
 
 app.add_middleware(GZipMiddleware, minimum_size=800)
 app.add_middleware(
